@@ -31,6 +31,21 @@ For those who prefer a more hands-off approach, the system generates a dynamic U
 
 3. **Open [http://localhost:3000](http://localhost:3000)**
 
+## Deployment
+
+The application is configured for Vercel and targets `https://reservations.sidak.dev` in production.
+
+1. Import `Sidak08/RsvpSysNext` into Vercel and select the `main` branch as the production branch.
+2. Add `reservations.sidak.dev` as the project's production domain and complete the DNS record Vercel provides.
+3. Set these production environment variables in Vercel:
+   - `MONGODB_URI`
+   - `STRIPE_SECRET_KEY`
+   - `STRIPE_WEBHOOK_SECRET`
+   - `BASE_URL=https://reservations.sidak.dev`
+4. Configure Stripe's webhook endpoint as `https://reservations.sidak.dev/api/payment` and use its signing secret for `STRIPE_WEBHOOK_SECRET`.
+
+GitHub Actions builds every pull request and every push to `main`. Once the Vercel Git integration is connected, Vercel creates preview deployments for pull requests and production deployments for `main` automatically.
+
 # How To Use
 [![Video Demo](https://img.youtube.com/vi/Cdt1e-P3qYs/0.jpg)](https://youtu.be/Cdt1e-P3qYs)
 [Watch the Demo](https://youtu.be/Cdt1e-P3qYs)
