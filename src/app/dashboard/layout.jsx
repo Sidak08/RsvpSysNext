@@ -160,8 +160,9 @@ const Draw = ({ children }) => {
         setMovingLinesArrayPoint={setMovingLinesArrayPoint}
         upComingReservation={upComingReservation}
         forceUpdate={forceUpdate}
-        children={children}
-      />
+      >
+        {children}
+      </CanvasComponent>
       <Instructions active={activeNav} />
       <BottomBar />
       <EditLayout
@@ -772,74 +773,8 @@ const CanvasComponent = ({
       elementsArray[activeElement].y =
         e.clientY - offset.y - elementsArray[activeElement].height / 2;
     }
-    // NEVER TOUCH THIS RESIZING CODE PLZ also fix the negative heigh | width problem | somewhat fixed those issues
-    if (resizingObject !== false && isMouseDown && active == "edit") {
-      if (elementsArray[resizingObject].reSize === "n") {
-        const ogBottom =
-          elementsArray[resizingObject].y +
-          elementsArray[resizingObject].height;
-        const newHeight = ogBottom - e.clientY + offset.y;
-        elementsArray[resizingObject].y = e.clientY - offset.y;
-        elementsArray[resizingObject].height = Math.abs(newHeight);
-      } else if (elementsArray[resizingObject].reSize === "ne") {
-        const ogBottom =
-          elementsArray[resizingObject].y +
-          elementsArray[resizingObject].height;
-        const newHeight = ogBottom - e.clientY + offset.y;
-        elementsArray[resizingObject].y = e.clientY - offset.y;
-        elementsArray[resizingObject].height = Math.abs(newHeight);
-        elementsArray[resizingObject].width = Math.abs(
-          e.clientX - elementsArray[resizingObject].x - offset.x,
-        );
-      } else if (elementsArray[resizingObject].reSize === "e") {
-        elementsArray[resizingObject].width = Math.abs(
-          e.clientX - elementsArray[resizingObject].x - offset.x,
-        );
-      } else if (elementsArray[resizingObject].reSize === "se") {
-        elementsArray[resizingObject].width = Math.abs(
-          e.clientX - elementsArray[resizingObject].x - offset.x,
-        );
-        elementsArray[resizingObject].height = Math.abs(
-          e.clientY - elementsArray[resizingObject].y - offset.y,
-        );
-      } else if (elementsArray[resizingObject].reSize === "s") {
-        elementsArray[resizingObject].height = Math.abs(
-          e.clientY - elementsArray[resizingObject].y - offset.y,
-        );
-      } else if (elementsArray[resizingObject].reSize === "sw") {
-        elementsArray[resizingObject].height = Math.abs(
-          e.clientY - elementsArray[resizingObject].y - offset.y,
-        );
-        const ogRight =
-          elementsArray[resizingObject].x + elementsArray[resizingObject].width;
-        const newWidth = ogRight - e.clientX + offset.x;
-        elementsArray[resizingObject].x = e.clientX - offset.x;
-        elementsArray[resizingObject].width = Math.abs(newWidth);
-      } else if (elementsArray[resizingObject].reSize === "w") {
-        const ogRight =
-          elementsArray[resizingObject].x + elementsArray[resizingObject].width;
-        const newWidth = ogRight - e.clientX + offset.x;
-        elementsArray[resizingObject].x = e.clientX - offset.x;
-        elementsArray[resizingObject].width = Math.abs(newWidth);
-      } else if (elementsArray[resizingObject].reSize === "nw") {
-        const ogBottom =
-          elementsArray[resizingObject].y +
-          elementsArray[resizingObject].height;
-        const newHeight = ogBottom - e.clientY + offset.y;
-        elementsArray[resizingObject].y = e.clientY - offset.y;
-        elementsArray[resizingObject].height = Math.abs(newHeight);
-        const ogRight =
-          elementsArray[resizingObject].x + elementsArray[resizingObject].width;
-        const newWidth = ogRight - e.clientX + offset.x;
-        elementsArray[resizingObject].x = e.clientX - offset.x;
-        elementsArray[resizingObject].width = Math.abs(newWidth);
-      }
 
-      // elementsArray[resizingObject].width =
-      //   e.clientX - elementsArray[resizingObject].x - offset.x;
-      // elementsArray[resizingObject].height =
-      //   e.clientY - elementsArray[resizingObject].y - offset.y;
-    }
+
     if (movingLinesArrayPoint !== false && isMouseDown && active == "edit") {
       //moving an dot
       linesArray[movingLinesArrayPoint.i][movingLinesArrayPoint.j].x =
