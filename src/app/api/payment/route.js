@@ -2,13 +2,13 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import clientPromise from "../../components/mongodb";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export async function POST(req) {
-  if (!process.env.STRIPE_WEBHOOK_SECRET) {
+  if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
     return NextResponse.json({ error: "Stripe webhook secret is not set" }, { status: 500 });
   }
 
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const payload = await req.text();
   const sig = req.headers.get("Stripe-Signature");
 

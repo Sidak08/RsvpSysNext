@@ -2,11 +2,12 @@
 import axios from "axios";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Confetti from "react-confetti";
 
-export default function Page({ params }) {
+export default function Page() {
+  const params = useParams();
   const searchParams = useSearchParams();
   const tableId = decodeURIComponent(searchParams.get("tableId"));
   const rsvpId = decodeURIComponent(searchParams.get("rsvpId"));

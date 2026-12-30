@@ -1,0 +1,267 @@
+.page {
+  --ink: #182e46;
+  --blue: #235dcc;
+  --paper: #fcfaf4;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  min-height: 100svh;
+  padding: 0 6vw;
+}
+.page header,
+.page section,
+.title,
+.legend,
+.page nav,
+.page strong,
+.legend span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.page header,
+.page section {
+  max-width: 1320px;
+  margin: auto;
+}
+.page header {
+  height: 104px;
+  border-bottom: 1px solid #182e4628;
+}
+.page strong {
+  gap: 8px;
+  font-size: 27px;
+  letter-spacing: -1.4px;
+}
+.page svg {
+  color: var(--blue);
+}
+.page nav {
+  gap: 32px;
+  font-weight: 600;
+}
+.dark {
+  display: inline-block;
+  color: white;
+  background: var(--blue);
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.page nav .dark {
+  background: var(--ink);
+  padding: 10px 22px;
+  font-size: 16px;
+}
+.dark:hover {
+  filter: brightness(1.15);
+}
+.page section {
+  min-height: calc(100svh - 104px);
+  padding: 64px 0 96px;
+  gap: 5%;
+}
+.page article {
+  width: 46%;
+}
+.page h1,
+.page h2 {
+  font:
+    normal clamp(64px, 7.6vw, 116px)/0.96 Georgia,
+    serif;
+  letter-spacing: -0.063em;
+}
+.page p {
+  font-size: clamp(18px, 1.5vw, 22px);
+  max-width: 390px;
+  color: #475d70;
+  margin: 26px 0 34px;
+}
+.page small {
+  display: block;
+  margin-top: 14px;
+  color: #566777;
+  font-size: 14px;
+}
+.plan {
+  width: 49%;
+  background: white;
+  overflow: hidden;
+  border: 1px solid #b5c6d7;
+  border-radius: 22px;
+  box-shadow:
+    0 16px 42px #182e4610,
+    0 5px 0 #e2e8ef;
+}
+.title,
+.legend {
+  padding: 20px 5%;
+  font-size: 14px;
+}
+.title b {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.floor {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  aspect-ratio: 1.28;
+  place-items: center;
+  padding: 2% 4%;
+  background:
+    radial-gradient(#b5cce5 0.85px, transparent 1px) 50% 50%/16px 16px,
+    #edf5ff;
+  border-block: 1px solid #cedeee;
+}
+.floor button {
+  width: 46%;
+  aspect-ratio: 1;
+  position: relative;
+  color: #27569b;
+  transition: transform 0.16s;
+}
+.floor button:hover {
+  transform: scale(1.09);
+}
+.floor b,
+.floor i {
+  position: absolute;
+  background: #fff;
+  border: 1.6px solid;
+  border-radius: 18%;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.floor b {
+  box-shadow: 0 3px 0 #18396322;
+}
+.floor button:nth-child(even) b {
+  border-radius: 50%;
+}
+.floor i {
+  inset: -17% 28% 105%;
+  border-radius: 6px;
+  background: #ccdffc;
+}
+.floor i:nth-child(2) {
+  inset: 105% 28% -17%;
+}
+.floor i:nth-child(3) {
+  inset: 28% 105% 28% -17%;
+}
+.floor i:nth-child(4) {
+  inset: 28% -17% 28% 105%;
+}
+.floor .taken {
+  color: #8a4026;
+}
+.taken b,
+.taken i,
+.legend span:nth-child(2):before {
+  background: #ffc59e;
+}
+.legend {
+  justify-content: start;
+  gap: 5%;
+}
+.legend span {
+  gap: 6px;
+}
+.legend span:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1px solid;
+  border-radius: 50%;
+  color: #27569b;
+}
+.legend span:nth-child(2):before {
+  color: #8a4026;
+}
+.legend button {
+  margin-left: auto;
+  color: var(--blue);
+  font-weight: bold;
+}
+.page dialog {
+  margin: auto;
+  border-radius: 20px;
+  color: inherit;
+  width: min(90vw, 420px);
+  padding: 32px;
+}
+.page dialog::backdrop {
+  background: #12264380;
+}
+.page form > button:first-child {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 28px;
+}
+.page h2 {
+  font-size: 48px;
+  margin: 14px 0 26px;
+}
+.page input {
+  display: block;
+  border: 1px solid #a0b2c4;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 6px 0 18px;
+}
+@media (max-width: 850px) {
+  .page header {
+    height: 76px;
+  }
+  .page strong {
+    font-size: 22px;
+  }
+  .page svg {
+    width: 26px;
+  }
+  .page nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .page nav .dark {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+  .page section {
+    flex-direction: column;
+    gap: 38px;
+    padding: 44px 0;
+    min-height: 0;
+  }
+  .page article,
+  .plan {
+    width: 100%;
+    max-width: 540px;
+  }
+  .page h1 {
+    font-size: clamp(60px, 15vw, 86px);
+  }
+  .page p {
+    margin: 20px 0 24px;
+  }
+  .title,
+  .legend {
+    padding: 16px 4%;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .title b {
+    font-size: 16px;
+  }
+  .floor {
+    aspect-ratio: 1.1;
+  }
+  .legend {
+    gap: 3%;
+  }
+}

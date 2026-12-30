@@ -6,30 +6,11 @@ In the editing phase, you can place and customize objects like tables and seats,
 
 For those who prefer a more hands-off approach, the system generates a dynamic URL that allows customers to select a reservation time that best suits them. After securing a reservation, they can save the page for future reference. The reservation will then appear on your dashboard, where you can easily manage it, including the option to cancel or edit as necessary.
 
-# How To Get Started
+# Run locally
 
-1. **Open Terminal:**
+Use Node.js 24 and run `npm ci`, then `npm run dev`. Open [the homepage](http://localhost:3000) and select **Try the demo** or choose a table. Sample bookings stay in memory and reset on refresh. No database or Stripe credentials are needed for the demo.
 
-   ```bash
-   git clone https://github.com/Sidak08/RsvpSysNext.git
-   cd ./RsvpSysNext
-   npm install
-   touch .env.local
-   ```
-
-2. **Set Keys for `MONGODB_URI`, `BASE_URL`, `NODE_ENV`, `STRIPE` and `STRIPE_WEBHOOK_SECRET`.**
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   # or
-   bun dev
-   ```
-
-3. **Open [http://localhost:3000](http://localhost:3000)**
+For accounts and real bookings, set `MONGODB_URI` and `BASE_URL=http://localhost:3000` in `.env.local`. For payments, also configure the Stripe variables below. Verify the production build with `npm run build` and `npm start`.
 
 ## Deployment
 

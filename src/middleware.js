@@ -1,39 +1,22 @@
 import { NextResponse } from "next/server";
-import axios from "axios";
-import { cookies } from "next/headers";
 
 export async function middleware(request) {
-  if (request.nextUrl.pathname.startsWith("/dashboard")) {
-    let currentUser = false;
-
-    const cookieStore = cookies();
-    let cookieValue = cookieStore.get("loginInfo")?.value || false;
-
-    if (cookieValue) {
-      cookieValue = JSON.parse(cookieValue);
-
-      // Construct absolute URL
-      const baseUrl = request.nextUrl.origin;
-      const absoluteUrl = `${baseUrl}/api/auth/login`;
-
-      // Use the absolute URL
-      try {
-        const res = await axios.post(absoluteUrl, cookieValue);
-        currentUser = res.data.success;
-      } catch (error) {
-        console.error("Error in axios call:", error);
-      }
-    }
-
-    if (!currentUser && request.nextUrl.pathname.startsWith("/dashboard")) {
-      return NextResponse.redirect(new URL("/auth/login", request.url));
+  const login = request.cookies.get("loginInfo")?.value;
+  if (login) {
+    try {
+      const response = await fetch(new URL("/api/auth/login", request.url), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(JSON.parse(login)),
+        redirect: "error",
+      });
+      if (response.ok && (await response.json()).success)
+        return NextResponse.next();
+    } catch {
+      // Invalid cookies and unavailable authentication both require a fresh login.
     }
   }
-  1;
-
-  return NextResponse.next();
+  return NextResponse.redirect(new URL("/auth/login", request.url));
 }
 
-export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|.*\\.png$|auth|^$).*)"],
-};
+export const config = { matcher: ["/dashboard/:path*"] };

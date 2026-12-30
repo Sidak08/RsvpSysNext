@@ -11,7 +11,7 @@ export async function POST(req, res) {
   let user = false;
   const data = await req.json();
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   let cookieValue = cookieStore.get("loginInfo")?.value || false;
 
   if (cookieValue) {

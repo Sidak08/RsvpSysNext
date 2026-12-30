@@ -10,7 +10,7 @@ export async function POST(req, res) {
     const db = client.db();
     const data = await req.json();
 
-    const cookieValue = getCookieValue("loginInfo");
+    const cookieValue = await getCookieValue("loginInfo");
 
     if (cookieValue) {
       const currentUser = await authenticateUser(cookieValue);
@@ -34,8 +34,8 @@ export async function POST(req, res) {
   }
 }
 
-const getCookieValue = (cookieName) => {
-  const cookieStore = cookies();
+const getCookieValue = async (cookieName) => {
+  const cookieStore = await cookies();
   const cookieValue = cookieStore.get(cookieName)?.value || false;
   return cookieValue ? JSON.parse(cookieValue) : false;
 };
